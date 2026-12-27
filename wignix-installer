@@ -1343,8 +1343,8 @@ could be installed. Check $LOG." ${MSGBOXSIZE}
 install_machine_package() {
     local _pkg= _repo=
     case "$(cat /sys/class/dmi/id/product_version /sys/class/dmi/id/product_name 2>/dev/null)" in
-        *"ThinkPad T60"*) _pkg=t60-modifications ;;
         *"ThinkPad W520"*) _pkg=w520-modifications ;;
+        *"ThinkPad X1 Nano"*) _pkg=x1nano-modifications ;;
         *"MacPro6,1"*) _pkg=macpro2013-modifications ;;
     esac
     # Mac Pro 6,1 without a usable DMI string: Apple SMC present and a Xeon E5 v2.
@@ -1650,6 +1650,10 @@ Root partition not empty! Aborting..." ${MSGBOXSIZE}
         rm -f $TARGETDIR/etc/wignix-headless $TARGETDIR/etc/ssh/sshd_config.d/10-wignix-live.conf
     elif [ -d $TARGETDIR/etc/sv/slim ]; then
         enable_service slim
+    fi
+    # Printing: cupsd on its local socket and localhost:631 only.
+    if [ -d $TARGETDIR/etc/sv/cupsd ]; then
+        enable_service cupsd
     fi
     # cron runs the daily AIDE report written by init_aide.
     if [ -d $TARGETDIR/etc/sv/cronie ]; then
